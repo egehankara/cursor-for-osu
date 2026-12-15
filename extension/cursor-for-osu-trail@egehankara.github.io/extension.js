@@ -7,8 +7,9 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Graphene from 'gi://Graphene';
+import Shell from 'gi://Shell';
 
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const MAX_PARTS = 2048;
@@ -35,6 +36,7 @@ class OsuCursorTrailActor extends Clutter.Actor {
         this._pipelines = null;
         this._config = null;
         this._bounds = null;
+        this.screenshots = 0;
     }
 
     get hasConfig() {
@@ -126,7 +128,7 @@ class OsuCursorTrailActor extends Clutter.Actor {
     }
 
     vfunc_paint(paintContext) {
-        if (!this._config || this._alive === 0)
+        if (!this._config || this._alive === 0 || this.screenshots > 0)
             return;
 
         const framebuffer = paintContext.get_framebuffer();
@@ -172,6 +174,7 @@ class Trail {
             coordinate: Clutter.BindCoordinate.SIZE,
         }));
         global.stage.add_child(this._actor);
+        this._leaveOutOfScreenshots();
 
         // The repeating timeline is only used as a per-frame callback.
         this._timeline = new Clutter.Timeline({actor: this._actor, duration: 1000, repeat_count: -1});
@@ -201,7 +204,32 @@ class Trail {
         this._load();
     }
 
+    // A screenshot without the pointer gets no trail either. The paint flag that
+    // leaves the pointer out can't be read from GJS, so the capture itself is wrapped.
+    _leaveOutOfScreenshots() {
+        const trail = this;
+        const actor = this._actor;
+        this._injections = new InjectionManager();
+        for (const method of ['screenshot', 'screenshot_area', 'screenshot_stage_to_content']) {
+            this._injections.overrideMethod(Shell.Screenshot.prototype, method, original => async function (...args) {
+                // Only screenshot() can include the pointer, its first argument says so.
+                if (method === 'screenshot' && args[0])
+                    return original.apply(this, args);
+                actor.screenshots++;
+                try {
+                    return await original.apply(this, args);
+                } finally {
+                    actor.screenshots--;
+                    // A resting trail is not redrawn on its own. The extension may be off by now.
+                    if (trail._actor)
+                        trail._actor.queue_redraw();
+                }
+            });
+        }
+    }
+
     destroy() {
+        this._injections.clear();
         if (this._loadId)
             GLib.source_remove(this._loadId);
         this._monitor.disconnect(this._monitorId);
@@ -212,6 +240,7 @@ class Trail {
         this._timeline.disconnect(this._frameId);
         this._timeline.stop();
         this._actor.destroy();
+        this._actor = null;
     }
 
     _scheduleLoad() {
