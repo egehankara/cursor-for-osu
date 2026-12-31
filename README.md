@@ -221,11 +221,22 @@ The skin files you added from are never touched. After that you can delete the
 <summary>Command line</summary>
 
 ```sh
-cursor-for-osu apply skin.osk   # apply a skin
-cursor-for-osu size 1.2         # 0.1 to 2.0, like in the game
-cursor-for-osu reset            # back to the previous cursor
+cursor-for-osu add skin.osk             # add skins to the list, --exports adds osu!lazer's
+cursor-for-osu list                     # the skins in the list, * is the one in use
+cursor-for-osu apply "My skin"          # by name, part of it is enough, or an .osk file
+cursor-for-osu apply "My skin" --size 1.2
+cursor-for-osu size 1.2                 # 0.1 to 2.0, like in the game
+cursor-for-osu trail off                # or on
+cursor-for-osu system-cursors on        # keep the text, resize and similar cursors
+cursor-for-osu rename "My skin" "New name"
+cursor-for-osu remove "My skin"
+cursor-for-osu reset                    # back to the previous cursor
 cursor-for-osu status
 ```
+
+Everything works without opening the window. To switch skins with a key, add a custom shortcut in
+your desktop's keyboard settings with the full path, like
+`/home/you/.local/bin/cursor-for-osu apply "My skin"`.
 
 </details>
 

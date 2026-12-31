@@ -19,6 +19,40 @@ def _report(result: gnome.Result) -> None:
         print(problem)
 
 
+def _state(enabled: bool) -> str:
+    return _("on") if enabled else _("off")
+
+
+def _list() -> None:
+    skins = gnome.library_skins(previews=False)
+    if not skins:
+        print(_("The skin list is empty."))
+    current = gnome.current_skin_key()
+    for skin, label in zip(skins, gnome.skin_labels(skins)):
+        print("*" if skin.key == current else " ", f"{label} ({skin.author})" if skin.author else label)
+
+
+def _add(paths: list[str], exports: bool) -> None:
+    if exports:
+        if not gnome.osu_dir().is_dir():
+            raise SkinError(_("osu!lazer was not found on this computer."))
+        if not gnome.exports_dir().is_dir():
+            raise SkinError(_("You haven't exported any skins from osu!lazer yet."))
+    if len(paths) == 1 and not exports:
+        gnome.add_skin(paths[0])  # says why when it can't be added
+        print(_("Skin added to the list"))
+        return
+    added, skipped = gnome.add_skins(paths)
+    if exports:
+        added += gnome.add_new_exports(everything=True)
+    if skipped:
+        print(_("Skins added: {added}, skipped: {skipped}").format(added=added, skipped=skipped))
+    elif added:
+        print(_("Skins added: {added}").format(added=added))
+    else:
+        print(_("No new skins to add"))
+
+
 def _uninstall(keep_data: bool) -> int:
     """Run the uninstall script that install.sh put next to the app."""
     script = gnome.data_dir() / "uninstall.sh"
@@ -32,16 +66,32 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="cursor-for-osu")
     parser.add_argument("--version", action="version", version=f"Cursor for osu! {__version__}")
     # effect-off and effect-on are run by the KWin effect, not by people, so they aren't listed.
-    commands = parser.add_subparsers(dest="command", metavar="{apply,size,reset,status,uninstall}")
+    commands = parser.add_subparsers(dest="command", metavar="COMMAND")
+    commands.add_parser("list", help=_("show the skins in the list"))
     apply_parser = commands.add_parser("apply", help=_("apply a skin"))
-    apply_parser.add_argument("skin", help=_(".osk file or skin folder"))
+    apply_parser.add_argument("skin", help=_("name of a skin in the list, .osk file or skin folder"))
     apply_parser.add_argument(
         "--size",
         type=float,
         help=_("cursor size from 0.1 to 2.0 (default: the last one set, or your osu!lazer setting)"),
     )
     size_parser = commands.add_parser("size", help=_("change the cursor size"))
-    size_parser.add_argument("value", type=float, help=_("from 0.1 to 2.0, like in the game"))
+    size_parser.add_argument("value", type=float, nargs="?", help=_("from 0.1 to 2.0, like in the game"))
+    for name, text in (
+        ("trail", _("turn the trail on or off")),
+        ("system-cursors", _("keep the system's text, resize and similar cursors, or not")),
+    ):
+        commands.add_parser(name, help=text).add_argument("value", choices=("on", "off"), nargs="?")
+    add_parser = commands.add_parser("add", help=_("add skins to the list"))
+    add_parser.add_argument("skins", nargs="*", help=_(".osk files or skin folders"))
+    add_parser.add_argument(
+        "--exports", action="store_true", help=_("add every skin exported from osu!lazer")
+    )
+    rename_parser = commands.add_parser("rename", help=_("rename a skin in the list"))
+    rename_parser.add_argument("skin", help=_("name of a skin in the list"))
+    rename_parser.add_argument("name", help=_("the new name"))
+    remove_parser = commands.add_parser("remove", help=_("remove a skin from the list"))
+    remove_parser.add_argument("skin", help=_("name of a skin in the list"))
     commands.add_parser("reset", help=_("go back to the previous cursor"))
     commands.add_parser("status", help=_("show the applied skin"))
     uninstall_parser = commands.add_parser("uninstall", help=_("remove Cursor for osu! from this computer"))
@@ -51,6 +101,8 @@ def main() -> int:
     commands.add_parser("effect-off")
     commands.add_parser("effect-on")
     arguments = parser.parse_args()
+    if arguments.command == "add" and not arguments.skins and not arguments.exports:
+        add_parser.error(_("Name a skin to add, or use --exports."))
 
     if arguments.command is None:
         from .gui import run
@@ -70,8 +122,28 @@ def main() -> int:
         return 0
 
     try:
-        if arguments.command == "apply":
-            _report(gnome.apply_skin(arguments.skin, arguments.size))
+        if arguments.command == "list":
+            _list()
+        elif arguments.command == "add":
+            _add(arguments.skins, arguments.exports)
+        elif arguments.command == "rename":
+            gnome.rename_skin(gnome.find_skin(arguments.skin).path, arguments.name)
+            print(_("Renamed"))
+        elif arguments.command == "remove":
+            gnome.remove_skin(gnome.find_skin(arguments.skin).path)
+            print(_("Skin removed"))
+        elif arguments.command == "trail":
+            if arguments.value:
+                gnome.set_trail_enabled(arguments.value == "on")
+            print(f"{_('Trail')}: {_state(gnome.trail_enabled())}")
+        elif arguments.command == "system-cursors":
+            if arguments.value:
+                gnome.set_keep_system_cursors(arguments.value == "on")
+            print(f"{_('Keep system cursors')}: {_state(gnome.keep_system_cursors())}")
+        elif arguments.command == "apply":
+            _report(gnome.apply_skin(gnome.skin_source(arguments.skin), arguments.size))
+        elif arguments.command == "size" and arguments.value is None:
+            print(_("Size: {size}").format(size=f"{gnome.cursor_size():.2f}"))
         elif arguments.command == "size":
             result = gnome.set_cursor_size(arguments.value)
             if result:
@@ -84,11 +156,9 @@ def main() -> int:
         else:
             print(_("Skin: {name}").format(name=gnome.current_skin() or _("none")))
             print(_("Size: {size}").format(size=f"{gnome.cursor_size():.2f}"))
-            print(
-                _("Trail extension: {state}").format(
-                    state=_("on") if gnome.extension_active() else _("off")
-                )
-            )
+            print(f"{_('Trail')}: {_state(gnome.trail_enabled())}")
+            print(f"{_('Keep system cursors')}: {_state(gnome.keep_system_cursors())}")
+            print(_("Trail extension: {state}").format(state=_state(gnome.extension_active())))
             if problem := gnome.trail_problem():
                 print(problem)
         if notice := gnome.desktop_notice():

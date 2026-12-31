@@ -221,11 +221,22 @@ silebilirsin.
 <summary>Komut satırı</summary>
 
 ```sh
-cursor-for-osu apply skin.osk   # skin'i uygula
-cursor-for-osu size 1.2         # oyundaki gibi 0.1 ile 2.0 arası
-cursor-for-osu reset            # önceki imlece dön
+cursor-for-osu add skin.osk             # listeye skin ekle, --exports osu!lazer'dakileri ekler
+cursor-for-osu list                     # listedeki skin'ler, * kullanılanı gösterir
+cursor-for-osu apply "Skinim"           # isimle, bir parçası da yeter, ya da .osk dosyası
+cursor-for-osu apply "Skinim" --size 1.2
+cursor-for-osu size 1.2                 # oyundaki gibi 0.1 ile 2.0 arası
+cursor-for-osu trail off                # ya da on
+cursor-for-osu system-cursors on        # metin, boyutlandırma ve benzeri imleçleri koru
+cursor-for-osu rename "Skinim" "Yeni isim"
+cursor-for-osu remove "Skinim"
+cursor-for-osu reset                    # önceki imlece dön
 cursor-for-osu status
 ```
+
+Hepsi pencereyi açmadan çalışır. Skin'i tuşla değiştirmek için masaüstünün klavye ayarlarında
+özel bir kısayol ekle ve tam yolu yaz, örneğin
+`/home/kullanici/.local/bin/cursor-for-osu apply "Skinim"`.
 
 </details>
 
