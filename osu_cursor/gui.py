@@ -1017,10 +1017,7 @@ class Window(Adw.ApplicationWindow):
     def _on_drop(self, _target, value, _x, _y) -> bool:
         self._drop_zone.set_reveal_child(False)
         paths = [file.get_path() for file in value.get_files() if file.get_path()]
-        if len(paths) == 1:
-            self._add(paths[0])
-        elif paths and self._is_free():
-            self._run(lambda: gnome.add_skins(paths), _added_message, self._load_skins)
+        self._add_all(paths)
         return bool(paths)
 
     def _on_open(self, _button) -> None:
@@ -1030,15 +1027,14 @@ class Window(Adw.ApplicationWindow):
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(osk_filter)
         dialog = Gtk.FileDialog(title=_("Choose a skin"), filters=filters)
-        dialog.open(self, None, self._on_chosen)
+        dialog.open_multiple(self, None, self._on_chosen)
 
     def _on_chosen(self, dialog, result) -> None:
         try:
-            chosen = dialog.open_finish(result)
+            chosen = dialog.open_multiple_finish(result)
         except GLib.Error:
             return  # the dialog was cancelled
-        if chosen.get_path():
-            self._add(chosen.get_path())
+        self._add_all([file.get_path() for file in chosen if file.get_path()])
 
     def _on_add_all_exports(self, _button) -> None:
         if not gnome.osu_dir().is_dir():
@@ -1179,6 +1175,12 @@ class Window(Adw.ApplicationWindow):
         if self._busy:
             self._toast(_("The previous task is still running, wait a moment."))
         return not self._busy
+
+    def _add_all(self, paths: list[str]) -> None:
+        if len(paths) == 1:
+            self._add(paths[0])
+        elif paths and self._is_free():
+            self._run(lambda: gnome.add_skins(paths), _added_message, self._load_skins)
 
     def _add(self, path: str) -> None:
         if not self._is_free():
