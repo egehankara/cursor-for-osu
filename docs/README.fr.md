@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · **Français** · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · **Français** · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-en.png" width="440" alt="La fenêtre de Cursor for osu! avec une liste de skins">
+<img src="../data/screenshots/window-en.png" width="440" alt="La fenêtre de Cursor for osu! avec une liste de skins">
 
 </div>
 
@@ -260,7 +260,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais et en turc).
+Voir [CONTRIBUTING.md](../CONTRIBUTING.md) (en anglais et en turc).
 
 </details>
 
@@ -268,6 +268,6 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais et en turc).
 
 Prise en charge de KDE Plasma par [@MehmetAkifUgur](https://github.com/MehmetAkifUgur).
 Un outil fait par des fans, **ni créé par ppy ou osu!, ni affilié à eux**.
-[Licence MIT](LICENSE). Le comportement de la traînée est adapté d'[osu!](https://github.com/ppy/osu)
-(MIT, Copyright (c) ppy Pty Ltd), voir [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[Licence MIT](../LICENSE). Le comportement de la traînée est adapté d'[osu!](https://github.com/ppy/osu)
+(MIT, Copyright (c) ppy Pty Ltd), voir [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 Les images de skins ne doivent pas être ajoutées à ce dépôt, elles appartiennent à leurs créateurs.

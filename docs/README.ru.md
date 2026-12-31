@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский** · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-en.png" width="440" alt="Окно Cursor for osu! со списком скинов">
+<img src="../data/screenshots/window-en.png" width="440" alt="Окно Cursor for osu! со списком скинов">
 
 </div>
 
@@ -255,7 +255,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-См. [CONTRIBUTING.md](CONTRIBUTING.md) (на английском и турецком).
+См. [CONTRIBUTING.md](../CONTRIBUTING.md) (на английском и турецком).
 
 </details>
 
@@ -263,6 +263,6 @@ ctest --test-dir build --output-on-failure
 
 Поддержка KDE Plasma: [@MehmetAkifUgur](https://github.com/MehmetAkifUgur).
 Фанатский инструмент, **не создан ppy или osu! и не связан с ними**.
-[Лицензия MIT](LICENSE). Поведение шлейфа адаптировано из [osu!](https://github.com/ppy/osu)
-(MIT, Copyright (c) ppy Pty Ltd), см. [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[Лицензия MIT](../LICENSE). Поведение шлейфа адаптировано из [osu!](https://github.com/ppy/osu)
+(MIT, Copyright (c) ppy Pty Ltd), см. [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 Изображения скинов нельзя добавлять в этот репозиторий, они принадлежат своим создателям.

@@ -8,7 +8,7 @@
 
 GNOME · KDE Plasma · Wayland
 
-**English** · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+**English** · [Türkçe](docs/README.tr.md) · [Español](docs/README.es.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [Русский](docs/README.ru.md) · [Polski](docs/README.pl.md) · [日本語](docs/README.ja.md) · [简体中文](docs/README.zh-CN.md)
 
 <img src="data/screenshots/window-en.png" width="440" alt="The Cursor for osu! window with a list of skins">
 

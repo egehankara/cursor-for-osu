@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Deutsch** · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Deutsch** · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-en.png" width="440" alt="Das Fenster von Cursor for osu! mit einer Liste von Skins">
+<img src="../data/screenshots/window-en.png" width="440" alt="Das Fenster von Cursor for osu! mit einer Liste von Skins">
 
 </div>
 
@@ -259,7 +259,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch und Türkisch).
+Siehe [CONTRIBUTING.md](../CONTRIBUTING.md) (auf Englisch und Türkisch).
 
 </details>
 
@@ -267,6 +267,6 @@ Siehe [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch und Türkisch).
 
 KDE-Plasma-Unterstützung von [@MehmetAkifUgur](https://github.com/MehmetAkifUgur).
 Ein Fanprojekt, **nicht von ppy oder osu! erstellt und nicht mit ihnen verbunden**.
-[MIT-Lizenz](LICENSE). Das Verhalten des Trails ist aus [osu!](https://github.com/ppy/osu) übernommen
-(MIT, Copyright (c) ppy Pty Ltd), siehe [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[MIT-Lizenz](../LICENSE). Das Verhalten des Trails ist aus [osu!](https://github.com/ppy/osu) übernommen
+(MIT, Copyright (c) ppy Pty Ltd), siehe [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 Skin-Bilder dürfen nicht in dieses Repository, sie gehören ihren Erstellern.

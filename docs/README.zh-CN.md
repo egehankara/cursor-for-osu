@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · **简体中文**
+[English](../README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · **简体中文**
 
-<img src="data/screenshots/window-en.png" width="440" alt="显示皮肤列表的 Cursor for osu! 窗口">
+<img src="../data/screenshots/window-en.png" width="440" alt="显示皮肤列表的 Cursor for osu! 窗口">
 
 </div>
 
@@ -221,7 +221,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)（英语和土耳其语）。
+请参阅 [CONTRIBUTING.md](../CONTRIBUTING.md)（英语和土耳其语）。
 
 </details>
 
@@ -229,5 +229,5 @@ ctest --test-dir build --output-on-failure
 
 KDE Plasma 支持由 [@MehmetAkifUgur](https://github.com/MehmetAkifUgur) 贡献。
 这是爱好者制作的工具，**并非由 ppy 或 osu! 制作，也与其没有关联**。
-[MIT 许可证](LICENSE)。拖尾行为改编自 [osu!](https://github.com/ppy/osu)（MIT, Copyright (c) ppy Pty Ltd），请参阅 [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES)。
+[MIT 许可证](../LICENSE)。拖尾行为改编自 [osu!](https://github.com/ppy/osu)（MIT, Copyright (c) ppy Pty Ltd），请参阅 [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES)。
 皮肤图片属于其创作者，请勿添加到本仓库。

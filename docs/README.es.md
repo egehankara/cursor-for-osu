@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · **Español** · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · [Türkçe](README.tr.md) · **Español** · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-en.png" width="440" alt="La ventana de Cursor for osu! con una lista de skins">
+<img src="../data/screenshots/window-en.png" width="440" alt="La ventana de Cursor for osu! con una lista de skins">
 
 </div>
 
@@ -259,7 +259,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-Consulta [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés y turco).
+Consulta [CONTRIBUTING.md](../CONTRIBUTING.md) (en inglés y turco).
 
 </details>
 
@@ -267,6 +267,6 @@ Consulta [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés y turco).
 
 Compatibilidad con KDE Plasma por [@MehmetAkifUgur](https://github.com/MehmetAkifUgur).
 Una herramienta hecha por fans, **no creada por ppy ni osu! ni afiliada a ellos**.
-[Licencia MIT](LICENSE). El comportamiento de la estela está adaptado de [osu!](https://github.com/ppy/osu)
-(MIT, Copyright (c) ppy Pty Ltd), consulta [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[Licencia MIT](../LICENSE). El comportamiento de la estela está adaptado de [osu!](https://github.com/ppy/osu)
+(MIT, Copyright (c) ppy Pty Ltd), consulta [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 No se deben añadir imágenes de skins a este repositorio, pertenecen a sus creadores.

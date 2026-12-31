@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · **Português (Brasil)** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · **Português (Brasil)** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-en.png" width="440" alt="A janela do Cursor for osu! com uma lista de skins">
+<img src="../data/screenshots/window-en.png" width="440" alt="A janela do Cursor for osu! com uma lista de skins">
 
 </div>
 
@@ -259,7 +259,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês e turco).
+Veja [CONTRIBUTING.md](../CONTRIBUTING.md) (em inglês e turco).
 
 </details>
 
@@ -267,6 +267,6 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês e turco).
 
 Suporte ao KDE Plasma por [@MehmetAkifUgur](https://github.com/MehmetAkifUgur).
 Uma ferramenta feita por fãs, **não criada pela ppy ou pelo osu! nem afiliada a eles**.
-[Licença MIT](LICENSE). O comportamento do rastro é adaptado do [osu!](https://github.com/ppy/osu)
-(MIT, Copyright (c) ppy Pty Ltd), veja [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[Licença MIT](../LICENSE). O comportamento do rastro é adaptado do [osu!](https://github.com/ppy/osu)
+(MIT, Copyright (c) ppy Pty Ltd), veja [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 Imagens de skins não devem ser adicionadas a este repositório, elas pertencem aos seus criadores.

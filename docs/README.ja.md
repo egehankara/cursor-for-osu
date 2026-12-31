@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! icon">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · **日本語** · [简体中文](README.zh-CN.md)
+[English](../README.md) · [Türkçe](README.tr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · **日本語** · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-en.png" width="440" alt="スキンの一覧を表示した Cursor for osu! のウィンドウ">
+<img src="../data/screenshots/window-en.png" width="440" alt="スキンの一覧を表示した Cursor for osu! のウィンドウ">
 
 </div>
 
@@ -221,7 +221,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail and its tests
 ctest --test-dir build --output-on-failure
 ```
 
-[CONTRIBUTING.md](CONTRIBUTING.md)（英語とトルコ語）をご覧ください。
+[CONTRIBUTING.md](../CONTRIBUTING.md)（英語とトルコ語）をご覧ください。
 
 </details>
 
@@ -229,5 +229,5 @@ ctest --test-dir build --output-on-failure
 
 KDE Plasma 対応: [@MehmetAkifUgur](https://github.com/MehmetAkifUgur)。
 ファンが作ったツールで、**ppy や osu! が作ったものではなく、提携もしていません**。
-[MIT ライセンス](LICENSE)。トレイルの動作は [osu!](https://github.com/ppy/osu)（MIT, Copyright (c) ppy Pty Ltd）をもとにしています。[THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) をご覧ください。
+[MIT ライセンス](../LICENSE)。トレイルの動作は [osu!](https://github.com/ppy/osu)（MIT, Copyright (c) ppy Pty Ltd）をもとにしています。[THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES) をご覧ください。
 スキンの画像は作者のものなので、このリポジトリに追加しないでください。

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! simgesi">
+<img src="../data/icons/hicolor/scalable/apps/io.github.egehankara.CursorForOsu.svg" width="112" alt="Cursor for osu! simgesi">
 
 # Cursor for osu!
 
@@ -8,9 +8,9 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · **Türkçe** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+[English](../README.md) · **Türkçe** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
-<img src="data/screenshots/window-tr.png" width="440" alt="Skin listesiyle Cursor for osu! penceresi">
+<img src="../data/screenshots/window-tr.png" width="440" alt="Skin listesiyle Cursor for osu! penceresi">
 
 </div>
 
@@ -258,7 +258,7 @@ cmake -S kwin -B build && cmake --build build   # KWin trail'i ve testleri
 ctest --test-dir build --output-on-failure
 ```
 
-Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md#türkçe) dosyasında.
+Ayrıntılar [CONTRIBUTING.md](../CONTRIBUTING.md#türkçe) dosyasında.
 
 </details>
 
@@ -266,6 +266,6 @@ Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md#türkçe) dosyasında.
 
 KDE Plasma desteği: [@MehmetAkifUgur](https://github.com/MehmetAkifUgur).
 Hayran yapımı bir araç, **ppy veya osu! tarafından yapılmamıştır ve onlarla bağlantılı değildir**.
-[MIT Lisansı](LICENSE). Trail davranışı [osu!](https://github.com/ppy/osu) kodundan uyarlanmıştır
-(MIT, Copyright (c) ppy Pty Ltd), bkz. [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+[MIT Lisansı](../LICENSE). Trail davranışı [osu!](https://github.com/ppy/osu) kodundan uyarlanmıştır
+(MIT, Copyright (c) ppy Pty Ltd), bkz. [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES).
 Skin görselleri bu repoya konmamalıdır, hakları yapımcılarına aittir.
