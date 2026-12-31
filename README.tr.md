@@ -8,7 +8,7 @@
 
 GNOME · KDE Plasma · Wayland
 
-[English](README.md) · **Türkçe**
+[English](README.md) · **Türkçe** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 <img src="data/screenshots/window-tr.png" width="440" alt="Skin listesiyle Cursor for osu! penceresi">
 
