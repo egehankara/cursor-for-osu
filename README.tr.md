@@ -140,7 +140,8 @@ sürmesi bundandı.
 
 ### 4. Bir skin seç
 
-Uygulamalarından **Cursor for osu!**'yu aç ve bir skin'e tıkla. Bu kadar!
+**Cursor for osu!** kurulum bitince kendiliğinden açılır, sonra da uygulamalarının arasında durur.
+Bir skin ekle ve üstüne tıkla. Bu kadar!
 
 ## Kullanım
 

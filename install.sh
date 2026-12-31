@@ -43,6 +43,18 @@ package_command() {
     esac
 }
 
+# Opens the freshly installed app. It gets a session of its own, so it stays open when the
+# terminal is closed, and starts outside this folder, where Python would run the sources here.
+# Without a desktop to show it on, such as over SSH, nothing is opened.
+open_app() {
+    if [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] &&
+        (cd "$HOME" && setsid -f "$bin_dir/cursor-for-osu" </dev/null >/dev/null 2>&1); then
+        say "Cursor for osu! is opening."
+    elif [ "${app_was_open:-}" = true ]; then
+        say "Cursor for osu! was open and has been closed. Open it again to use the new version."
+    fi
+}
+
 # Pillow, PyGObject and the GTK 4 and libadwaita bindings, with a libadwaita new enough for the window.
 adw_version="$(command -v python3 >/dev/null && python3 - 2>/dev/null <<'EOF'
 import PIL, gi
@@ -106,9 +118,7 @@ if PYTHONPATH="$app_dir" python3 -c 'from osu_cursor.plasma import selected; rai
         10) say "Installed. Log out and back in once so the trail effect is loaded." ;;
         *) say "The app is installed, only the trail is missing. The cursor works without it." ;;
     esac
-    if [ "${app_was_open:-}" = true ]; then
-        say "Cursor for osu! was open and has been closed. Open it again to use the new version."
-    fi
+    open_app
     [ "$trail_result" = 0 ] || [ "$trail_result" = 10 ] || exit 1
     exit 0
 fi
@@ -147,9 +157,6 @@ fi
 if [ "${extension_off:-}" = true ]; then
     say "The trail extension is turned off. Turn it on in the Extensions app."
 fi
-if [ "${app_was_open:-}" = true ]; then
-    say "Cursor for osu! was open and has been closed. Open it again to use the new version."
-fi
 
 # The extension says which GNOME Shell versions it was made for.
 shell_version="$(gnome-shell --version 2>/dev/null | grep -oE '[0-9]+' | head -n 1 || true)"
@@ -159,3 +166,5 @@ if [ -n "$shell_version" ] && ! grep -q "\"$shell_version\"" "$source_dir/extens
     say "The trail extension is made for GNOME Shell {supported} and this computer has {version}. The cursor works, the trail may not." \
         supported="$supported" version="$shell_version"
 fi
+
+open_app
