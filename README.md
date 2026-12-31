@@ -140,7 +140,8 @@ minute it took.
 
 ### 4. Pick a skin
 
-Open **Cursor for osu!** from your applications and click a skin. Done!
+**Cursor for osu!** opens by itself when the installation is done, and is in your applications
+afterwards. Add a skin and click it. Done!
 
 ## Usage
 
