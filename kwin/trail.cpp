@@ -10,6 +10,9 @@
 #include <opengl/glshader.h>
 #include <opengl/glshadermanager.h>
 #include <opengl/gltexture.h>
+#include <scene/item.h>
+#include <scene/scene.h>
+#include <scene/workspacescene.h>
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -92,6 +95,7 @@ public:
     void prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime) override
 #endif
     {
+        m_leaveOut = isScreenshotWithoutPointer(data.view);
         const QRectF previous = m_bounds;
         if (m_config && isActive()) {
             checkMagnified();
@@ -134,8 +138,7 @@ public:
         if (!effects->paintScreen(target, viewport, mask, deviceRegion, screen)) {
             return false;
         }
-        paintTrail(target, viewport, deviceRegion);
-        paintOwnCursor(target, viewport, deviceRegion);
+        paintPointer(target, viewport, deviceRegion);
         return true;
     }
 #else
@@ -143,8 +146,7 @@ public:
                      const Region &deviceRegion, LogicalOutput *screen) override
     {
         effects->paintScreen(target, viewport, mask, deviceRegion, screen);
-        paintTrail(target, viewport, deviceRegion);
-        paintOwnCursor(target, viewport, deviceRegion);
+        paintPointer(target, viewport, deviceRegion);
     }
 #endif
 
@@ -185,6 +187,24 @@ private:
         environment.insert(QStringLiteral("XDG_SESSION_TYPE"), QStringLiteral("wayland"));
         process.setProcessEnvironment(environment);
         process.startDetached();
+    }
+
+    // A screenshot without the pointer gets no trail either, nor the cursor drawn here.
+    // KWin takes a screenshot through a plain view that belongs to no real output, and
+    // keeps its own cursor out of that view when the pointer is not wanted. Screen
+    // recordings use a view class of their own and keep both.
+    static bool isScreenshotWithoutPointer(const RenderView *view)
+    {
+        return !view->backendOutput() && view->metaObject() == &SceneView::staticMetaObject
+            && !view->shouldRenderItem(effects->scene()->cursorItem());
+    }
+
+    void paintPointer(const RenderTarget &target, const RenderViewport &viewport, const Region &deviceRegion)
+    {
+        if (!m_leaveOut) {
+            paintTrail(target, viewport, deviceRegion);
+            paintOwnCursor(target, viewport, deviceRegion);
+        }
     }
 
     // When KWin draws the cursor into the scene instead of on its own hardware plane,
@@ -570,6 +590,7 @@ private:
     QRectF m_bounds;
     bool m_ownCursor = false;
     bool m_magnified = false;
+    bool m_leaveOut = false;
     QImage m_cursorImage;
     QPointF m_cursorHotspot;
     std::unique_ptr<GLTexture> m_cursorTexture;
