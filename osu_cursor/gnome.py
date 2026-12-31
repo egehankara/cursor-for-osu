@@ -658,8 +658,8 @@ def _preview_png(skin: Skin, key: str) -> bytes:
     return png
 
 
-def library_skins() -> list[LibrarySkin]:
-    """The skins added in the app, sorted by name."""
+def library_skins(previews: bool = True) -> list[LibrarySkin]:
+    """The skins added in the app, sorted by name. Drawing the previews is the slow part."""
     skins = []
     for path, files in _stored_skins():
         try:
@@ -673,15 +673,55 @@ def library_skins() -> list[LibrarySkin]:
                 _custom_name(path) or " ".join(skin.name.split()),
                 key,
                 skin.trail is not None,
-                _preview_png(skin, key),
+                _preview_png(skin, key) if previews else b"",
                 skin.author,
             )
         )
-    # Forget the previews of removed skins.
-    with _previews_lock:
-        for key in _previews.keys() - {skin.key for skin in skins}:
-            del _previews[key]
+    if previews:  # forget the ones of removed skins
+        with _previews_lock:
+            for key in _previews.keys() - {skin.key for skin in skins}:
+                del _previews[key]
     return sorted(skins, key=lambda skin: skin.name.casefold())
+
+
+def skin_labels(skins: list[LibrarySkin]) -> list[str]:
+    """What to call each skin on the command line: its name, or its folder when names repeat."""
+    names = [skin.name.casefold() for skin in skins]
+    return [skin.path.name if names.count(skin.name.casefold()) > 1 else skin.name for skin in skins]
+
+
+def _named(skins: list[LibrarySkin], name: str) -> list[LibrarySkin]:
+    """The skins called exactly this, whatever the case."""
+    wanted = " ".join(name.split()).casefold()
+    named = [skin for skin in skins if skin.name.casefold() == wanted]
+    if len(named) == 1:
+        return named
+    return [skin for skin in skins if skin.path.name.casefold() == wanted] or named
+
+
+def find_skin(name: str, part_of_name: bool = False) -> LibrarySkin:
+    """The skin in the list with this name. With part_of_name, a piece only one name has will do."""
+    skins = library_skins(previews=False)
+    found = _named(skins, name)
+    if not found and part_of_name and name.strip():
+        found = [skin for skin in skins if name.strip().casefold() in skin.name.casefold()]
+    if not found:
+        raise SkinError(_("There is no skin called “{name}” in the list.").format(name=name))
+    if len(found) > 1:
+        labels = dict(zip((skin.path for skin in skins), skin_labels(skins)))
+        raise SkinError(_("More than one skin matches “{name}”: {skins}").format(
+            name=name, skins=", ".join(labels[skin.path] for skin in found)))
+    return found[0]
+
+
+def skin_source(text: str) -> Path:
+    """What to apply for a name or path typed on the command line."""
+    path = Path(text)
+    if "/" in text:
+        return path
+    if not _named(library_skins(previews=False), text) and (path.exists() or path.suffix.lower() == ".osk"):
+        return path
+    return find_skin(text, part_of_name=True).path
 
 
 def skin_key(path: str | os.PathLike) -> str:
