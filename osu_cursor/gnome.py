@@ -19,7 +19,7 @@ from pathlib import Path
 
 from . import plasma, render, system, xcursor
 from .i18n import _
-from .skin import Skin, SkinError, read_cursor_files, skin_from_files, skin_stem
+from .skin import DamagedSkinError, Skin, SkinError, read_cursor_files, skin_from_files, skin_stem
 
 EXTENSION_UUID = "cursor-for-osu-trail@egehankara.github.io"
 OLD_EXTENSION_UUIDS = ("osu-cursor-trail@xrayzack1010.github.io",)  # earlier names, turned off when installing
@@ -615,7 +615,7 @@ def _migrate_archives() -> None:
             continue
         try:
             files = read_cursor_files(path)
-        except (SkinError, zipfile.BadZipFile, OSError):
+        except (SkinError, OSError):
             continue
         custom_name = _custom_name(path)
         if custom_name:
@@ -709,7 +709,7 @@ def add_skins(paths: list[str]) -> tuple[int, int]:
         try:
             add_skin(path)
             added += 1
-        except (SkinError, zipfile.BadZipFile, OSError):
+        except (SkinError, OSError):
             skipped += 1
     return added, skipped
 
@@ -748,11 +748,11 @@ def add_new_exports(everything: bool = False) -> int:
         try:
             files = read_cursor_files(path)
             skin_from_files(files, path.stem)
+        except (DamagedSkinError, OSError):
+            continue  # one bad export should not stop the others
         except SkinError:
             seen.add(path.name)  # readable but has no usable cursor
             continue
-        except (zipfile.BadZipFile, OSError):
-            continue  # one bad export should not stop the others
         seen.add(path.name)
         key = _files_key(files)
         if known is None:
