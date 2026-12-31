@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
 
 from . import __version__, gnome
@@ -94,6 +95,11 @@ def main() -> int:
             print(notice)
     except SkinError as error:
         print(error, file=sys.stderr)
+        return 1
+    except (OSError, subprocess.SubprocessError) as error:
+        # Such as gsettings missing or failing. What the command itself said tells the most.
+        reason = (getattr(error, "stderr", None) or "").strip() or error
+        print(_("Unexpected error: {error}").format(error=reason), file=sys.stderr)
         return 1
     return 0
 
