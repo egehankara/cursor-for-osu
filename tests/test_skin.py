@@ -588,6 +588,50 @@ def test_add_skins_goes_on_after_a_bad_one(tmp_path, monkeypatch):
     assert sorted(skin.name for skin in gnome.library_skins()) == ["a", "b"]
 
 
+def damaged_osk(folder, name, damage):
+    """A skin whose archive opens fine but whose cursor.png can't be read."""
+    path = osk(folder, {"cursor.png": png()}, name)
+    data = bytearray(path.read_bytes())
+    central = data.rindex(b"PK\x01\x02")
+    if damage == "encrypted":
+        data[6] = data[central + 8] = 1
+    elif damage == "unknown compression":
+        data[8] = data[central + 10] = 99
+    elif damage == "broken compression":
+        data[8] = data[central + 10] = zipfile.ZIP_DEFLATED
+        data[40:50] = b"\xff" * 10
+    else:
+        data[60] ^= 0xFF  # the checksum no longer matches
+    path.write_bytes(data)
+    return path
+
+
+DAMAGES = ["encrypted", "unknown compression", "broken compression", "bad checksum"]
+
+
+@pytest.mark.parametrize("damage", DAMAGES)
+def test_an_unreadable_archive_is_refused_with_a_message(tmp_path, damage):
+    with pytest.raises(SkinError, match="skin.osk is not a valid .osk file"):
+        load_skin(damaged_osk(tmp_path, "skin.osk", damage))
+
+
+@pytest.mark.parametrize("damage", DAMAGES)
+def test_an_unreadable_skin_does_not_stop_the_others(tmp_path, monkeypatch, damage):
+    library(tmp_path, monkeypatch)
+    exports = gnome.exports_dir()
+    exports.mkdir(parents=True)
+    broken = damaged_osk(exports, "a.osk", damage)
+    good = osk(exports, {"cursor.png": png()}, "good.osk")
+
+    assert gnome.add_skins([str(broken), str(good)]) == (1, 1)
+    gnome.remove_skin(gnome.library_skins()[0].path)
+    assert gnome.add_new_exports() == 1
+
+    # Damaged contents may be a file still being written, those are looked at again.
+    osk(exports, {"cursor.png": png(colour=(0, 255, 0, 255))}, "a.osk")
+    assert gnome.add_new_exports() == (1 if damage in DAMAGES[2:] else 0)
+
+
 def test_a_folder_that_vanishes_during_a_read_is_skipped(tmp_path, monkeypatch):
     source = library(tmp_path, monkeypatch)
     gnome.add_skin(osk(source, {"cursor.png": png()}, "a.osk"))

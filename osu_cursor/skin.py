@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import posixpath
 import zipfile
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -33,6 +34,10 @@ CURSOR_FILES = frozenset(
 
 class SkinError(Exception):
     """The skin cannot be used. The message is shown to the user."""
+
+
+class DamagedSkinError(SkinError):
+    """The archive opens but its contents are broken, or not completely written yet."""
 
 
 @dataclass
@@ -102,9 +107,19 @@ def read_cursor_files(path: str | Path) -> dict[str, bytes]:
         files = {}
         for name, info in chosen.items():
             if _is_wanted(name) and info.file_size <= MAX_FILE_BYTES:
-                with archive.open(info) as handle:
-                    files[name] = handle.read(MAX_FILE_BYTES + 1)
+                files[name] = _read_entry(archive, info, path.name)
         return files
+
+
+def _read_entry(archive: zipfile.ZipFile, info: zipfile.ZipInfo, archive_name: str) -> bytes:
+    message = _("{name} is not a valid .osk file.").format(name=archive_name)
+    try:
+        with archive.open(info) as handle:
+            return handle.read(MAX_FILE_BYTES + 1)
+    except RuntimeError as error:  # password protected, or a compression Python doesn't know
+        raise SkinError(message) from error
+    except (zipfile.BadZipFile, zlib.error, EOFError) as error:
+        raise DamagedSkinError(message) from error
 
 
 def _has_cursor(names) -> bool:
